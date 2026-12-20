@@ -68,7 +68,6 @@ where = ["src"]
 
 [dependency-groups]
 dev = [
-    "build",
     "pytest",
     "pytest-asyncio",
     "pytest-rerunfailures",

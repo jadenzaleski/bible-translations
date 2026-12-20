@@ -4,6 +4,13 @@
     ".": {
       "release-type": "python",
       "package-name": "bible-translations",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "uv.lock",
+          "jsonpath": "$.package[?(@.name=='bible-translations')].version"
+        }
+      ],
       "include-component-in-tag": false,
       "changelog-path": "CHANGELOG.md",
       "changelog-sections": [
