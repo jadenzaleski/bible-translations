@@ -8,7 +8,7 @@
         {
           "type": "toml",
           "path": "uv.lock",
-          "jsonpath": "$.package[?(@.name=='bible-translations')].version"
+          "jsonpath": "$.package[?(@.name.value=='bible-translations')].version"
         }
       ],
       "include-component-in-tag": false,
