@@ -9,8 +9,11 @@ updates:
       prefix: "chore(deps)"
     groups:
       python-dependencies:
+        applies-to: version-updates
         patterns: ["*"]
-        update-types: ["minor", "patch"]
+      python-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   # GitHub Actions used in .github/workflows
   - package-ecosystem: "github-actions"
@@ -21,4 +24,8 @@ updates:
       prefix: "ci(deps)"
     groups:
       github-actions:
+        applies-to: version-updates
+        patterns: ["*"]
+      github-actions-security:
+        applies-to: security-updates
         patterns: ["*"]
