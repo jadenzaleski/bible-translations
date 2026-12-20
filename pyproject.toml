@@ -66,20 +66,24 @@ bible_translations = ["py.typed"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
+    "build",
     "pytest",
     "pytest-asyncio",
     "pytest-rerunfailures",
     "ruff",
-    "build"
+    "ty",
 ]
 docs = [
     "mkdocs<2",
     "mkdocs-material",
     "mkdocstrings[python]",
-    "mkdocs-click"
+    "mkdocs-click",
 ]
+
+[tool.uv]
+default-groups = ["dev"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -101,3 +105,9 @@ select = [
 
 [tool.ruff.format]
 line-ending = "lf"
+
+[tool.ty.environment]
+python-version = "3.11"
+
+[tool.ty.src]
+include = ["src", "tests"]

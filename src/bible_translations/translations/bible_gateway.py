@@ -180,7 +180,10 @@ class BibleGatewayTranslation(Translation):
         # the verse class rather than by <p>.
         verse_parts: dict[int, list[str]] = {}
         for span in container.select("p span.text"):
-            verse_number = self._verse_number_from_classes(span.get("class", []), chapter_number)
+            classes = span.get("class")
+            if not isinstance(classes, list):
+                continue
+            verse_number = self._verse_number_from_classes(classes, chapter_number)
             if verse_number is None:
                 continue
             for element in span.select(self._NON_TEXT_SELECTOR):

@@ -162,7 +162,7 @@ class Translation(ABC):
         :returns: list[Verse]: A list of `Verse` objects covering the inclusive range.
         """
 
-        if self._is_selection_mode_ref(
+        bounds = self._resolve_selection_bounds(
             start_ref,
             end_ref,
             start_book=start_book,
@@ -171,13 +171,9 @@ class Translation(ABC):
             end_book=end_book,
             end_chapter=end_chapter,
             end_verse=end_verse,
-        ):
-            start_book, start_chapter, start_verse = self.parse_ref(start_ref)
-            end_book, end_chapter, end_verse = self.parse_ref(end_ref)
-
-        return await self._aget_selection_range(
-            start_book, start_chapter, start_verse, end_book, end_chapter, end_verse
         )
+
+        return await self._aget_selection_range(*bounds)
 
     def get_selection(
         self,
@@ -213,7 +209,7 @@ class Translation(ABC):
         :returns: list[Verse]: A list of `Verse` objects covering the inclusive range.
         """
 
-        if self._is_selection_mode_ref(
+        bounds = self._resolve_selection_bounds(
             start_ref,
             end_ref,
             start_book=start_book,
@@ -222,13 +218,9 @@ class Translation(ABC):
             end_book=end_book,
             end_chapter=end_chapter,
             end_verse=end_verse,
-        ):
-            start_book, start_chapter, start_verse = self.parse_ref(start_ref)
-            end_book, end_chapter, end_verse = self.parse_ref(end_ref)
-
-        return _run_async(
-            self._aget_selection_range(start_book, start_chapter, start_verse, end_book, end_chapter, end_verse)
         )
+
+        return _run_async(self._aget_selection_range(*bounds))
 
     @abstractmethod
     async def _aget_selection_range(
@@ -318,8 +310,8 @@ class Translation(ABC):
             fetch_date=datetime.now(tz=ZoneInfo("UTC")).isoformat(),
         )
 
-    @staticmethod
-    def _is_selection_mode_ref(
+    def _resolve_selection_bounds(
+        self,
         start_ref: str | None = None,
         end_ref: str | None = None,
         *,
@@ -329,7 +321,12 @@ class Translation(ABC):
         end_book: str | None = None,
         end_chapter: int | None = None,
         end_verse: int | None = None,
-    ):
+    ) -> tuple[str, int, int, str, int, int]:
+        """
+        Validate the selection arguments and resolve them to ``(book, chapter, verse)`` pairs for both ends.
+
+        Accepts either string references or all six granular fields, but not both.
+        """
         mode_ref = start_ref is not None and end_ref is not None
 
         mode_parts = (
@@ -348,4 +345,16 @@ class Translation(ABC):
             raise ValueError("Provide either reference mode or granular mode, not both.")
 
         logger.debug(f"Selection mode ref: {mode_ref}")
-        return mode_ref
+
+        if start_ref is not None and end_ref is not None:
+            return (*self.parse_ref(start_ref), *self.parse_ref(end_ref))
+
+        assert (
+            start_book is not None
+            and start_chapter is not None
+            and start_verse is not None
+            and end_book is not None
+            and end_chapter is not None
+            and end_verse is not None
+        )
+        return start_book, start_chapter, start_verse, end_book, end_chapter, end_verse
