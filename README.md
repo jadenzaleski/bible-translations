@@ -85,27 +85,24 @@ uv add bible-translations
 
 ### Install from local source
 
-Clone the repo and install in editable mode:
+This project uses [uv](https://docs.astral.sh/uv/). Clone the repo and sync the environment:
 
 ```bash
 git clone https://github.com/jadenzaleski/bible-translations.git
 cd bible-translations
-python -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip setuptools wheel
-pip install -e ".[dev]"
+uv sync
 ```
 
-The last command (`pip install -e ".[dev]"`) automatically installs the package *and* any tools listed under
-`[project.optional-dependencies].dev` (e.g. `pytest`, `ruff`). The `-e` flag creates a "symlink" so changes you make to
-`src/bible_translations/` are immediately available when importing the package.
+`uv sync` creates `.venv`, installs the package in editable mode (so changes you make to `src/bible_translations/` are
+immediately available when importing it), and installs the locked versions of the tools in the `dev` dependency group
+(`pytest`, `ruff`, `ty`, ...). Run anything inside the environment with `uv run`, e.g. `uv run bt --help`.
 
 ### Build from a local source
 
 Generate a wheel and source distribution:
 
 ```bash
-python -m build
+uv build
 ```
 
 This creates a dist/ folder with:
@@ -122,8 +119,7 @@ pip install dist/bible_translations*.whl
 ### Run Tests
 
 ```bash
-pip install pytest
-pytest
+uv run pytest
 ```
 
 ## Usage

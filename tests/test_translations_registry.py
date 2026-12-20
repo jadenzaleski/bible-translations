@@ -34,7 +34,7 @@ def test_get_translation_unknown_lists_available():
 
 
 def test_cli_offers_every_registered_translation():
-    result = CliRunner().invoke(cli, ["verse", "--help"])  # type: ignore
+    result = CliRunner().invoke(cli, ["verse", "--help"])
     assert result.exit_code == 0
     # Click renders case-insensitive Choice values in lowercase.
     for abbreviation in TRANSLATIONS:

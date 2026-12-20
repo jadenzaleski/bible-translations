@@ -27,7 +27,7 @@ def test_bt_verse_exports_zip_end_to_end(tmp_path):
 def test_bt():
     """Test that the CLI runs."""
     runner = CliRunner()
-    result = runner.invoke(cli)  # type: ignore
+    result = runner.invoke(cli)
     assert result.exit_code == 0
     assert VERSION in result.output
 
@@ -35,7 +35,7 @@ def test_bt():
 def test_bt_verse():
     """Test that the CLI verse runs."""
     runner = CliRunner()
-    result = runner.invoke(cli, ["verse", "--help"])  # type: ignore
+    result = runner.invoke(cli, ["verse", "--help"])
     assert result.exit_code == 0
     assert "--flat" in result.output
 
@@ -43,7 +43,7 @@ def test_bt_verse():
 def test_bt_chapter():
     """Test that the CLI chapter runs."""
     runner = CliRunner()
-    result = runner.invoke(cli, ["chapter", "--help"])  # type: ignore
+    result = runner.invoke(cli, ["chapter", "--help"])
     assert result.exit_code == 0
     assert "--flat" in result.output
 
@@ -51,7 +51,7 @@ def test_bt_chapter():
 def test_bt_book():
     """Test that the CLI book runs."""
     runner = CliRunner()
-    result = runner.invoke(cli, ["book", "--help"])  # type: ignore
+    result = runner.invoke(cli, ["book", "--help"])
     assert result.exit_code == 0
     assert "--flat" in result.output
 
@@ -59,7 +59,7 @@ def test_bt_book():
 def test_bt_books():
     """Test that the CLI books runs."""
     runner = CliRunner()
-    result = runner.invoke(cli, ["books", "--help"])  # type: ignore
+    result = runner.invoke(cli, ["books", "--help"])
     assert result.exit_code == 0
     assert "--flat" in result.output
 
@@ -67,6 +67,6 @@ def test_bt_books():
 def test_bt_selection():
     """Test that the CLI selection runs."""
     runner = CliRunner()
-    result = runner.invoke(cli, ["selection", "--help"])  # type: ignore
+    result = runner.invoke(cli, ["selection", "--help"])
     assert result.exit_code == 0
     assert "--flat" in result.output

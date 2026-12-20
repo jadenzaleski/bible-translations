@@ -6,18 +6,21 @@ Thanks for your interest in contributing.
    ```bash
    git checkout -b 42-your-feature
    ```
-2. Install development dependencies:
+2. Install development dependencies with [uv](https://docs.astral.sh/uv/) (creates `.venv` and installs the
+   locked versions, including the project in editable mode):
    ```bash
-   pip install -e ".[dev]"
+   uv sync
    ```
-3. Run the linter and formatter before committing ([ruff docs](https://docs.astral.sh/ruff/linter/)):
+3. Run the linter, formatter and type checker before committing
+   ([ruff docs](https://docs.astral.sh/ruff/linter/), [ty docs](https://docs.astral.sh/ty/)):
    ```bash
-   ruff check . --fix
-   ruff format
+   uv run ruff check . --fix
+   uv run ruff format
+   uv run ty check
    ```
 4. Run tests to verify your changes:
    ```bash
-   pytest
+   uv run pytest
    ```
 5. Commit with [Conventional Commits](https://www.conventionalcommits.org/) style — this repo's
    releases are automated with release-please, which reads these prefixes to decide version bumps

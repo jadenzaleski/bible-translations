@@ -17,10 +17,12 @@ jobs:
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-      - uses: actions/setup-python@v7
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.14"
+          enable-cache: true
       - name: Install docs dependencies
-        run: pip install -e ".[docs]"
+        run: uv sync --locked --group docs
       - name: Deploy docs to GitHub Pages
-        run: mkdocs gh-deploy --force --clean
+        run: uv run mkdocs gh-deploy --force --clean
