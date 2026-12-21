@@ -9,7 +9,7 @@ maintainers = [
     { name = "Jaden Zaleski", email = "jadenzaleski@icloud.com" },
 ]
 readme = { file = "README.md", content-type = "text/markdown" }
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 dependencies = [
     "aiohttp",
     "beautifulsoup4",
